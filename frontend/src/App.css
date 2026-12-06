@@ -1,0 +1,101 @@
+.App {
+  text-align: center;
+}
+
+.App-logo {
+  height: 40vmin;
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .App-logo {
+    animation: App-logo-spin infinite 20s linear;
+  }
+}
+
+.App-header {
+  background-color: #282c34;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-size: calc(10px + 2vmin);
+  color: white;
+}
+
+.App-link {
+  color: #61dafb;
+}
+
+@keyframes App-logo-spin {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.main-container {
+  background: #f9fcff;
+  position: relative;
+  min-height: screen;
+  z-index: 10;
+}
+
+.container {
+  position: fixed !important;
+  inset: 0;
+  z-index: -10;
+  background-color: #191919;
+  /* background-image: linear-gradient(to right, rgba(236, 239, 243, 0.8) 1px, transparent 1px), */
+        /* linear-gradient(to bottom, rgba(226, 227, 232, 0.8) 1px, transparent 1px); */
+  /* background-size: 48px 48px, 48px 48px, 100% 100%, 100% 100%; */
+  /* background: radial-gradient(225% 125% at 60% 90%, #ffffff 40%, #0015ff5d 100%); */
+}
+
+/*
+<div className="min-h-screen w-full relative">
+  <div
+    className="absolute inset-0 z-0"
+    style={{
+      background: "radial-gradient(125% 125% at 50% 90%, #fff 40%, #6366f1 100%)",
+    }}
+  />
+
+  <div className="min-h-screen w-full bg-white relative">
+
+  <div
+    className="absolute inset-0 z-0"
+    style={{
+      backgroundImage: `
+        linear-gradient(to right, #f0f0f0 1px, transparent 1px),
+        linear-gradient(to bottom, #f0f0f0 1px, transparent 1px),
+        radial-gradient(circle 800px at 100% 200px, #d5c5ff, transparent)
+      `,
+      backgroundSize: "96px 64px, 96px 64px, 100% 100%",
+    }}
+  />
+
+  </div>
+<div className="min-h-screen w-full bg-white relative">
+  <div
+    className="absolute inset-0 z-0"
+    style={{
+      backgroundImage: `
+        linear-gradient(to right, rgba(229,231,235,0.8) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(229,231,235,0.8) 1px, transparent 1px),
+        radial-gradient(circle 500px at 20% 80%, rgba(139,92,246,0.3), transparent),
+        radial-gradient(circle 500px at 80% 20%, rgba(59,130,246,0.3), transparent)
+      `,
+      backgroundSize: "48px 48px, 48px 48px, 100% 100%, 100% 100%",
+    }}
+  />
+     {Your Content/Components}
+</div>
+
+
+
+*/
