@@ -1,56 +1,75 @@
 from decouple import config
+from rest_framework import generics
 from rest_framework.response import Response
-from rest_framework.views import APIView
 
 from stocks.finnhub import FinnhubAPI, FinnHubError
+from stocks.serializers import StockDataSerializer, StockSearchSerializer
 
 FINNHUB_API_KEY = config("FINNHUB_API_KEY")
 FINNHUB_BASE_URL = config("FINNHUB_BASE_URL")
 
 
-class StockDataView(APIView):
+class ValidateQueryParamView(generics.GenericAPIView):
+    """
+    A generic view to validate query parameters using a specified serializer.
+    """
+
+    serializer_class = (
+        None  # This should be set to the appropriate serializer class in subclasses.
+    )
+
+    def get(self, request, *args, **kwargs):
+        """
+        Handle GET requests and validate query parameters.
+        """
+        serializer = self.get_serializer(data=request.query_params)
+        serializer.is_valid(raise_exception=True)
+        return self.handle_validated_data(serializer.validated_data)
+
+    def handle_validated_data(self, validated_data):
+        """
+        Handle the validated data. This method should be overridden in subclasses.
+        """
+        raise NotImplementedError("Subclasses must implement this method.")
+
+
+class StockDataView(ValidateQueryParamView):
     """
     View to handle stock data requests using the Finnhub API.
     """
 
-    def get(self, request):
-        stock_symbol = request.query_params.get("symbol")
+    serializer_class = StockDataSerializer
 
-        if not stock_symbol:
-            return Response({"error": "Symbol query parameter is required"}, status=400)
-
+    def handle_validated_data(self, validated_data):
+        stock_symbol = validated_data.get("symbol")
         try:
             response = FinnhubAPI.get_stock_data(stock_symbol)
             return Response(
                 {
-                    "message": "Stock data fetched successfully",
                     "data": response,
                 }
             )
         except FinnHubError as e:
             print(f"Error fetching {stock_symbol} stock data: {e}")
-            return Response({"error": str(e)}, status=500)
+            return Response({"error": "Failed to fetch stock data"}, status=500)
 
 
-class StockSearchView(APIView):
+class StockSearchView(ValidateQueryParamView):
     """
     View to handle stock search requests using the Finnhub API.
     """
 
-    def get(self, request):
-        query = request.query_params.get("query")
+    serializer_class = StockSearchSerializer
 
-        if not query:
-            return Response({"error": "Query parameter is required"}, status=400)
-
+    def handle_validated_data(self, validated_data):
+        query = validated_data.get("query")
         try:
-            response = FinnhubAPI().search_stocks(query)
+            response = FinnhubAPI.search_stocks(query)
             return Response(
                 {
-                    "message": "Stock search results fetched successfully",
                     "data": response,
                 }
             )
         except FinnHubError as e:
-            print(f"Error searching stocks: {e}")
-            return Response({"error": str(e)}, status=500)
+            print(f"Error searching stock {query}: {e}")
+            return Response({"error": "Failed to search stocks"}, status=500)

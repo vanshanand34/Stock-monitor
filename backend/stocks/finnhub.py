@@ -37,7 +37,8 @@ class FinnhubAPI:
         else:
             raise FinnHubError(f"Error fetching stock data: {response.status_code}")
 
-    def search_stocks(self, query: str):
+    @staticmethod
+    def search_stocks(query: str):
         url = f"{FinnhubAPI.BASE_URL}/search?q={encode_uri_component(query)}&token={FinnhubAPI.API_KEY}"
 
         response = requests.get(url)
