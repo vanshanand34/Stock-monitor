@@ -1,12 +1,8 @@
-from decouple import config
 from rest_framework import generics
 from rest_framework.response import Response
 
 from stocks.finnhub import FinnhubAPI, FinnHubError
 from stocks.serializers import StockDataSerializer, StockSearchSerializer
-
-FINNHUB_API_KEY = config("FINNHUB_API_KEY")
-FINNHUB_BASE_URL = config("FINNHUB_BASE_URL")
 
 
 class ValidateQueryParamView(generics.GenericAPIView):
