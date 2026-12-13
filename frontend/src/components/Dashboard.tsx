@@ -29,6 +29,7 @@ function loadNameCache(): NameCache {
     return {};
   }
 }
+
 function saveNameCache(cache: NameCache): void {
   try {
     localStorage.setItem(NAME_CACHE_KEY, JSON.stringify(cache));

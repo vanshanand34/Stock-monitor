@@ -57,8 +57,7 @@ export async function fetchQuote(symbol: string): Promise<Quote> {
   const res = await fetch(
     `${BASE_URL}/stocks?symbol=${encodeURIComponent(symbol)}`,
   );
-  if (!res.ok)
-    throw new Error(`Quote request failed for ${symbol}: ${res.status}`);
+  if (!res.ok) throw new Error(`Unable to fetch quote`);
   const data: { data: FinnhubQuoteResponse } = await res.json();
 
   // Finnhub returns all zeros for an invalid/unknown symbol instead of a 404.
