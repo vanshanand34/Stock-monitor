@@ -1,9 +1,13 @@
+from django.contrib.auth import get_user_model
 from rest_framework import generics, status
-from rest_framework.permissions import AllowAny
+from rest_framework.authentication import TokenAuthentication
+from rest_framework.permissions import AllowAny, IsAuthenticated
 from rest_framework.response import Response
 from rest_framework_simplejwt.tokens import RefreshToken
 
-from .serializers import RegisterSerializer
+from .serializers import ProfileSerializer, RegisterSerializer
+
+User = get_user_model()
 
 
 class RegisterView(generics.CreateAPIView):
@@ -31,3 +35,14 @@ class RegisterView(generics.CreateAPIView):
             },
             status=status.HTTP_201_CREATED,
         )
+
+
+class ProfileView(generics.RetrieveAPIView):
+    """View to retrieve the profile of the currently authenticated user."""
+
+    serializer_class = ProfileSerializer  # Use the dedicated profile serializer
+    permission_classes = [IsAuthenticated]  # Ensure the user is authenticated
+    authentication_classes = [TokenAuthentication]  # Use JWT token authentication
+
+    def get_object(self):
+        return self.request.user
