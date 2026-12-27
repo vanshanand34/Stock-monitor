@@ -23,13 +23,24 @@ export default function AddStockModal({
 
   // Debounce the API call so we don't fire a search request on every keystroke
   useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      console.log("keydown", e.key);
+      if (e.key === "Escape") {
+        onClose();
+      }
+    };
+
+    document.addEventListener("keydown", onKeyDown);
+
     if (!query.trim()) {
       setResults([]);
       setError("");
       return;
     }
+
     setLoading(true);
     setError("");
+
     const handle = setTimeout(async () => {
       try {
         const matches = await searchSymbols(query);
@@ -45,7 +56,10 @@ export default function AddStockModal({
       }
     }, 400); // 400ms debounce
 
-    return () => clearTimeout(handle);
+    return () => {
+      clearTimeout(handle);
+      document.removeEventListener("keydown", onKeyDown);
+    };
   }, [query, existing]);
 
   return (
