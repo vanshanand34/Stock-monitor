@@ -1,0 +1,8 @@
+{
+  "compilerOptions": {
+    "moduleResolution": "bundler", 
+    "allowImportingTsExtensions": false, // Allows or disables strict extension enforcement
+    "jsx": "react-jsx",
+    "types": ["node"]
+  }
+}
